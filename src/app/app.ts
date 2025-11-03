@@ -1,16 +1,22 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Form } from './form/form';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Form],
+  standalone: true,
   template: `
-    <h1>Welcome to {{ title() }}!</h1>
 
-    <router-outlet />
+    <main class="container m-auto my-5 p-4 h-full">
+      <h1 class="text-center mb-4 text-primary fw-bold text-4xl">
+        {{ title() }}
+      </h1>
+      <app-form/>
+    </main>
   `,
   styles: [],
 })
 export class App {
-  protected readonly title = signal('angular-dynamic-form');
+  protected readonly title = signal('Angular Dynamic Form');
 }
